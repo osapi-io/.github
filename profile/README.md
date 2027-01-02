@@ -23,10 +23,15 @@
 
 ## What this is
 
-OSAPI makes a Linux host operate like an appliance. One binary and one
-configuration file give you a REST API, a CLI, a Go SDK and an embedded
-dashboard. They manage a fleet of hosts, not only one host. They control these
-parts of each host:
+osapi is a control plane for a Linux fleet. You declare the state of your
+hosts, and osapi keeps them there. A cluster file names each host, its roles,
+its labels and its config. `osapi cluster apply` installs osapi on the hosts,
+and reconcilers keep each host at the state of the file.
+
+Each change to a host is a typed operation that osapi checks, confines and
+audits. One binary gives you a REST API, a CLI, a Go SDK and an embedded
+dashboard. A person, a script or an AI agent uses the same API. osapi controls
+these parts of each host:
 
 - hostname, DNS, disk, memory and load
 - packages, services, users, sysctl and cron
@@ -75,18 +80,23 @@ from one form into another. Thus the design and the documentation always agree.
 ## Try it
 
 ```bash
-# run the controller, the agent and NATS together
-osapi start
+# install NATS, the controller and an agent on this host
+sudo osapi install --url https://ops.example.com
+
+# or install osapi on each host of a cluster file, over SSH
+osapi cluster apply --file osapi-cluster.yaml
 
 # ask one host its hostname
-osapi client node hostname --target web-01
+osapi client node hostname get --target web-01
 
 # ask every host for its users
 osapi client node user list --target _all
-
-# open the dashboard
-open http://localhost:8080
 ```
+
+`osapi install` prints the URL of the dashboard and the command that makes the
+first admin token. `osapi cluster apply` writes `osapi.yaml` beside the cluster
+file, with the URL and an admin token. Give it to each client command with
+`-f osapi.yaml`.
 
 [Documentation](https://osapi-io.github.io/osapi) |
 [API reference](https://osapi-io.github.io/osapi/category/api) |
