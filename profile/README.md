@@ -80,18 +80,23 @@ from one form into another. Thus the design and the documentation always agree.
 ## Try it
 
 ```bash
-# run the controller, the agent and NATS together
-osapi start
+# install NATS, the controller and an agent on this host
+sudo osapi install --url https://ops.example.com
+
+# or install osapi on each host of a cluster file, over SSH
+osapi cluster apply --file osapi-cluster.yaml
 
 # ask one host its hostname
-osapi client node hostname --target web-01
+osapi client node hostname get --target web-01
 
 # ask every host for its users
 osapi client node user list --target _all
-
-# open the dashboard
-open http://localhost:8080
 ```
+
+`osapi install` prints the URL of the dashboard and the command that makes the
+first admin token. `osapi cluster apply` writes `osapi.yaml` beside the cluster
+file, with the URL and an admin token. Give it to each client command with
+`-f osapi.yaml`.
 
 [Documentation](https://osapi-io.github.io/osapi) |
 [API reference](https://osapi-io.github.io/osapi/category/api) |
