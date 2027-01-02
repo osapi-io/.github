@@ -23,10 +23,15 @@
 
 ## What this is
 
-OSAPI makes a Linux host operate like an appliance. One binary and one
-configuration file give you a REST API, a CLI, a Go SDK and an embedded
-dashboard. They manage a fleet of hosts, not only one host. They control these
-parts of each host:
+osapi is a control plane for a Linux fleet. You declare the state of your
+hosts, and osapi keeps them there. A cluster file names each host, its roles,
+its labels and its config. `osapi cluster apply` installs osapi on the hosts,
+and reconcilers keep each host at the state of the file.
+
+Each change to a host is a typed operation that osapi checks, confines and
+audits. One binary gives you a REST API, a CLI, a Go SDK and an embedded
+dashboard. A person, a script or an AI agent uses the same API. osapi controls
+these parts of each host:
 
 - hostname, DNS, disk, memory and load
 - packages, services, users, sysctl and cron
